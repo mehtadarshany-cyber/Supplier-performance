@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EY Supplier Performance Dashboard</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        .category-card {
+            transition: all 0.3s ease;
+        }
+        .category-card:hover {
+            border-color: #fbbf24;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        .animate-spin {
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .chart-container {
+            position: relative;
+            height: 300px;
+            margin: 20px 0;
+        }
+        .progress-bar {
+            transition: width 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Landing Page -->
+    <div id="landingPage" class="min-h-screen bg-gradient-to-br from-gray-900 via-gray-800 to-black p-6">
+        <!-- EY Header -->
+        <div class="text-center mb-12">
+            <div class="flex items-center justify-center mb-6">
+                <div class="bg-yellow-400 text-black px-6 py-3 text-3xl font-bold tracking-wider">
+                    EY
+                </div>
+            </div>
+            <h1 class="text-4xl font-bold text-white mb-4 fade-in">
+                Supplier Performance Dashboard
+            </h1>
+            <p class="text-xl text-gray-300 max-w-2xl mx-auto fade-in">
+                Monitor and manage your supplier performance across all service categories with real-time KPI tracking and SLA compliance monitoring
+            </p>
+        </div>
+
+        <!-- Category Grid -->
+        <div class="max-w-6xl mx-auto fade-in">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Facility Security -->
+                <div class="category-card bg-white rounded-lg shadow-xl border-4 border-gray-200 p-8 cursor-pointer hover-scale" onclick="showCategoryPage('facility-security')">
+                    <div class="bg-gray-100 rounded-full w-20 h-20 flex items-center justify-center mb-6 mx-auto border-2 border-gray-200">
+                        <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black text-center mb-3 tracking-wide">Facility Security</h3>
+                    <p class="text-gray-600 text-center text-sm mb-6">Security services, access control, surveillance systems</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Suppliers</span>
+                            <span class="font-bold text-black">15</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Avg Score</span>
+                            <span class="font-bold text-black">92%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Alerts</span>
+                            <span class="font-bold text-red-600">2</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Photoshoot -->
+                <div class="category-card bg-white rounded-lg shadow-xl border-4 border-gray-200 p-8 cursor-pointer hover-scale" onclick="showCategoryPage('photoshoot')">
+                    <div class="bg-yellow-50 rounded-full w-20 h-20 flex items-center justify-center mb-6 mx-auto border-2 border-gray-200">
+                        <svg class="w-10 h-10 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black text-center mb-3 tracking-wide">Photoshoot</h3>
+                    <p class="text-gray-600 text-center text-sm mb-6">Photography services, equipment rental, studio management</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Suppliers</span>
+                            <span class="font-bold text-black">8</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Avg Score</span>
+                            <span class="font-bold text-black">88%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Alerts</span>
+                            <span class="font-bold text-red-600">1</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Background Verification -->
+                <div class="category-card bg-white rounded-lg shadow-xl border-4 border-gray-200 p-8 cursor-pointer hover-scale" onclick="showCategoryPage('background-verification')">
+                    <div class="bg-gray-50 rounded-full w-20 h-20 flex items-center justify-center mb-6 mx-auto border-2 border-gray-200">
+                        <svg class="w-10 h-10 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black text-center mb-3 tracking-wide">Background Verifications</h3>
+                    <p class="text-gray-600 text-center text-sm mb-6">Employee screening, background checks, compliance verification</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Suppliers</span>
+                            <span class="font-bold text-black">12</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Avg Score</span>
+                            <span class="font-bold text-black">95%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Alerts</span>
+                            <span class="font-bold text-yellow-600">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Safety Gear -->
+                <div class="category-card bg-white rounded-lg shadow-xl border-4 border-gray-200 p-8 cursor-pointer hover-scale" onclick="showCategoryPage('safety-gear')">
+                    <div class="bg-yellow-50 rounded-full w-20 h-20 flex items-center justify-center mb-6 mx-auto border-2 border-gray-200">
+                        <svg class="w-10 h-10 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                        </svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-black text-center mb-3 tracking-wide">Safety Gear</h3>
+                    <p class="text-gray-600 text-center text-sm mb-6">PPE, safety equipment, compliance gear, maintenance</p>
+                    <div class="space-y-3">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Suppliers</span>
+                            <span class="font-bold text-black">20</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Avg Score</span>
+                            <span class="font-bold text-black">85%</span>
+                        </div>
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm font-medium text-gray-700">Alerts</span>
+                            <span class="font-bold text-red-600">4</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Quick Stats Section -->
+        <div class="max-w-4xl mx-auto mt-16 fade-in">
+            <div class="bg-white rounded-lg shadow-2xl border-4 border-yellow-400 p-8">
+                <h2 class="text-2xl font-bold text-black text-center mb-8 tracking-wide">Overall Performance</h2>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-black mb-2">55</div>
+                        <div class="text-gray-700 font-medium">Total Suppliers</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-yellow-500 mb-2">90%</div>
+                        <div class="text-gray-700 font-medium">Avg Performance</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-gray-700 mb-2">$4.2M</div>
+                        <div class="text-gray-700 font-medium">Cost Savings</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-3xl font-bold text-red-600 mb-2">7</div>
+                        <div class="text-gray-700 font-medium">Active Alerts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-12">
+            <div class="flex items-center justify-center space-x-3 text-gray-400">
+                <div class="w-3 h-3 bg-yellow-400 rounded-full"></div>
+                <span>Connected to Google Drive</span>
+                <span>•</span>
+                <span>Last updated: <span id="lastUpdated"></span></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Detail Page -->
+    <div id="categoryPage" class="min-h-screen bg-gray-50 p-6 hidden">
+        <!-- Header -->
+        <div class="bg-white rounded-lg shadow-lg border-l-8 border-yellow-400 p-6 mb-6">
+            <div class="flex items-center justify-between flex-wrap">
+                <div class="flex items-center space-x-4 mb-4 sm:mb-0">
+                    <button onclick="showLandingPage()" class="p-2 hover:bg-gray-100 rounded-lg transition-colors border border-gray-300">
+                        <svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path>
+                        </svg>
+                    </button>
+                    
+                    <div class="bg-yellow-400 text-black px-4 py-2 text-lg font-bold tracking-wider">EY</div>
+                    
+                    <div id="categoryIcon" class="bg-gray-100 rounded-full w-12 h-12 flex items-center justify-center border-2 border-gray-300">
+                    </div>
+                    
+                    <div>
+                        <h1 id="categoryTitle" class="text-2xl sm:text-3xl font-bold text-black tracking-wide"></h1>
+                        <p id="categoryDescription" class="text-gray-600 mt-1 text-sm sm:text-base"></p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <div class="text-sm text-gray-600 font-medium">
+                        Last updated: <span id="categoryLastUpdated"></span>
+                    </div>
+                    <button onclick="refreshData()" id="refreshBtn" class="bg-black text-white px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-gray-800 font-medium">
+                        <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                        </svg>
+                        <span>Refresh</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <div class="bg-white rounded-lg shadow-lg border border-gray-200 mb-6">
+            <div class="flex border-b border-gray-200 overflow-x-auto">
+                <button onclick="showTab('overview')" class="tab-btn px-6 py-4 text-sm font-bold tracking-wide border-b-4 border-yellow-400 text-black bg-gray-50 whitespace-nowrap">Overview</button>
+                <button onclick="showTab('suppliers')" class="tab-btn px-6 py-4 text-sm font-bold tracking-wide text-gray-600 hover:text-black hover:bg-gray-50 whitespace-nowrap">Suppliers</button>
+                <button onclick="showTab('kpis')" class="tab-btn px-6 py-4 text-sm font-bold tracking-wide text-gray-600 hover:text-black hover:bg-gray-50 whitespace-nowrap">KPIs</button>
+                <button onclick="showTab('slas')" class="tab-btn px-6 py-4 text-sm font-bold tracking-wide text-gray-600 hover:text-black hover:bg-gray-50 whitespace-nowrap">SLAs</button>
+            </div>
+        </div>
+
+        <!-- Overview Tab -->
+        <div id="overviewTab" class="space-y-6">
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-yellow-400">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-yellow-50 rounded-lg border border-yellow-200">
+                            <svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600 font-medium">Avg On-Time Delivery</p>
+                            <p id="avgDelivery" class="text-3xl font-bold text-black">92%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-gray-600">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-gray-50 rounded-lg border border-gray-200">
+                            <svg class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600 font-medium">Avg Quality Score</p>
+                            <p id="avgQuality" class="text-3xl font-bold text-black">90%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-black">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-gray-100 rounded-lg border border-gray-300">
+                            <svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600 font-medium">Total Cost Savings</p>
+                            <p id="totalSavings" class="text-3xl font-bold text-black">15%</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-white p-6 rounded-lg shadow-lg border-l-4 border-red-500">
+                    <div class="flex items-center">
+                        <div class="p-3 bg-red-50 rounded-lg border border-red-200">
+                            <svg class="w-6 h-6 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path>
+                            </svg>
+                        </div>
+                        <div class="ml-4">
+                            <p class="text-sm text-gray-600 font-medium">Active Suppliers</p>
+                            <p id="supplierCount" class="text-3xl font-bold text-black">15</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Performance Chart -->
+            <div class="bg-white p-6 rounded-lg shadow-lg border border-gray-200">
+                <h3 class="text-lg font-bold text-black mb-4 tracking-wide">Performance Trends</h3>
+                <div class="chart-container">
+                    <canvas id="performanceChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Suppliers Tab -->
+        <div id="suppliersTab" class="hidden">
+            <div class="bg-white rounded-lg shadow-lg border border-gray-200 p-6">
+                <div class="flex justify-between items-center mb-6 flex-wrap">
+                    <h3 class="text-lg font-bold text-black tracking-wide">Supplier Scorecards</h3>
+                    <button class="bg-yellow-400 text-black px-4 py-2 rounded-lg flex items-center space-x-2 hover:bg-yellow-500 font-bold">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                        </svg>
+                        <span>Export Report</span>
+                    </button>
+                </div>
+
+                <div id="supplierCards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Supplier cards will be inserted here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- KPIs Tab -->
+        <div id="kpisTab" class="hidden">
+            <div class="bg-white rounded-lg shadow-lg border border-gray-200 p-6">
+                <h3 class="text-lg font-bold text-black tracking-wide mb-4">Key Performance Indicators</h3>
+                <div class="chart-container">
+                    <canvas id="kpiChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLAs Tab -->
+        <div id="slasTab" class="hidden">
+            <div class="bg-white rounded-lg shadow-lg border border-gray-200 p-6">
+                <h3 class="text-lg font-bold text-black tracking-wide mb-4">SLA Compliance Monitoring</h3>
+                <div class="text-center py-8">
+                    <svg class="w-16 h-16 text-gray-400 mx-auto mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                    </svg>
+                    <p class="text-gray-600">SLA breach monitoring and compliance tracking will be displayed here.</p>
+                    <p class="text-sm text-gray-500 mt-2">Connect to your data source to view real-time SLA metrics</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Floating Home Button -->
+        <div class="fixed bottom-6 right-6">
+            <button onclick="showLandingPage()" class="bg-yellow-400 text-black p-4 rounded-full shadow-xl hover:bg-yellow-500 transition-colors border-2 border-black">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m0 0h3m0 0h3m0 0h3a1 1 0 001-1V10M9 21v-6a1 1 0 011-1h2a1 1 0 011 1v6"></path>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Sample data for categories
+        const categoryData = {
+            'facility-security': {
+                title: 'Facility Security',
+                description: 'Security services, access control, surveillance systems',
+                suppliers: [
+                    { name: 'SecureGuard Pro', onTimeDelivery: 98, qualityScore: 95, costSavings: 12, slaCompliance: 97, status: 'excellent' },
+                    { name: 'Guardian Security', onTimeDelivery: 92, qualityScore: 90, costSavings: 8, slaCompliance: 94, status: 'excellent' },
+                    { name: 'Elite Protection', onTimeDelivery: 85, qualityScore: 88, costSavings: 15, slaCompliance: 87, status: 'good' },
+                    { name: 'Safe Haven Services', onTimeDelivery: 78, qualityScore: 82, costSavings: 20, slaCompliance: 80, status: 'warning' }
+                ]
+            },
+            'photoshoot': {
+                title: 'Photoshoot',
+                description: 'Photography services, equipment rental, studio management',
+                suppliers: [
+                    { name: 'Creative Lens Studio', onTimeDelivery: 95, qualityScore: 98, costSavings: 10, slaCompliance: 96, status: 'excellent' },
+                    { name: 'Visual Impact Pro', onTimeDelivery: 88, qualityScore: 92, costSavings: 14, slaCompliance: 90, status: 'good' },
+                    { name: 'Spotlight Photography', onTimeDelivery: 82, qualityScore: 85, costSavings: 18, slaCompliance: 84, status: 'warning' },
+                    { name: 'Frame Perfect', onTimeDelivery: 91, qualityScore: 89, costSavings: 12, slaCompliance: 88, status: 'good' }
+                ]
+            },
+            'background-verification': {
+                title: 'Background Verifications',
+                description: 'Employee screening, background checks, compliance verification',
+                suppliers: [
+                    { name: 'TrustVerify Solutions', onTimeDelivery: 98, qualityScore: 97, costSavings: 8, slaCompliance: 99, status: 'excellent' },
+                    { name: 'CheckPoint Services', onTimeDelivery: 94, qualityScore: 95, costSavings: 12, slaCompliance: 96, status: 'excellent' },
+                    { name: 'Verify Plus', onTimeDelivery: 91, qualityScore: 93, costSavings: 15, slaCompliance: 94, status: 'excellent' },
+                    { name: 'Background Pro', onTimeDelivery: 89, qualityScore: 90, costSavings: 18, slaCompliance: 92, status: 'good' }
+                ]
+            },
+            'safety-gear': {
+                title: 'Safety Gear',
+                description: 'PPE, safety equipment, compliance gear, maintenance',
+                suppliers: [
+                    { name: 'SafetyFirst Equipment', onTimeDelivery: 88, qualityScore: 92, costSavings: 22, slaCompliance: 89, status: 'good' },
+                    { name: 'ProTech Gear', onTimeDelivery: 85, qualityScore: 87, costSavings: 18, slaCompliance: 86, status: 'good' },
+                    { name: 'Guardian PPE', onTimeDelivery: 79, qualityScore: 83, costSavings: 25, slaCompliance: 81, status: 'warning' },
+                    { name: 'Industrial Safety Co', onTimeDelivery: 92, qualityScore: 89, costSavings: 15, slaCompliance: 90, status: 'good' },
+                    { name: 'Budget Safety Supplies', onTimeDelivery: 72, qualityScore: 75, costSavings: 30, slaCompliance: 74, status: 'critical' }
+                ]
+            }
+        };
+
+        let currentCategory = null;
+        let currentChart = null;
+        let kpiChart = null;
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            updateTime();
+            setInterval(updateTime, 1000);
+        });
+
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString();
+            document.getElementById('lastUpdated').textContent = timeString;
+            const categoryTime = document.getElementById('categoryLastUpdated');
+            if (categoryTime) {
+                categoryTime.textContent = timeString;
+            }
+        }
+
+        function showLandingPage() {
+            document.getElementById('landingPage').classList.remove('hidden');
+            document.getElementById('categoryPage').classList.add('hidden');
+            currentCategory = null;
+        }
+
+        function showCategoryPage(categoryId) {
+            const category = categoryData[categoryId];
+            if (!category) return;
+
+            currentCategory = categoryId;
+            
+            // Update header
+            document.getElementById('categoryTitle').textContent = category.title;
+            document.getElementById('categoryDescription').textContent = category.description;
+            
+            // Update icon based on category
+            const iconElement = document.getElementById('categoryIcon');
+            let iconSvg = '';
+            switch(categoryId) {
+                case 'facility-security':
+                    iconSvg = `<svg class="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                    </svg>`;
+                    break;
+                case 'photoshoot':
+                    iconSvg = `<svg class="w-6 h-6 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                    </svg>`;
+                    break;
+                case 'background-verification':
+                    iconSvg = `<svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                    </svg>`;
+                    break;
+                case 'safety-gear':
+                    iconSvg = `<svg class="w-6 h-6 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>
+                    </svg>`;
+                    break;
+            }
+            iconElement.innerHTML = iconSvg;
+
+            // Update metrics
+            updateCategoryMetrics(category);
+            
+            // Show category page
+            document.getElementById('landingPage').classList.add('hidden');
+            document.getElementById('categoryPage').classList.remove('hidden');
+            
+            // Show overview tab by default
+            showTab('overview');
+            
+            // Create charts
+            setTimeout(() => {
+                createPerformanceChart(category);
+            }, 100);
+        }
+
+        function updateCategoryMetrics(category) {
+            const suppliers = category.suppliers;
+            const avgDelivery = Math.round(suppliers.reduce((acc, s) => acc + s.onTimeDelivery, 0) / suppliers.length);
+            const avgQuality = Math.round(suppliers.reduce((acc, s) => acc + s.qualityScore, 0) / suppliers.length);
+            const totalSavings = Math.round(suppliers.reduce((acc, s) => acc + s.costSavings, 0));
+            
+            document.getElementById('avgDelivery').textContent = avgDelivery + '%';
+            document.getElementById('avgQuality').textContent = avgQuality + '%';
+            document.getElementById('totalSavings').textContent = totalSavings + '%';
+            document.getElementById('supplierCount').textContent = suppliers.length;
+        }
+
+        function showTab(tabName) {
+            // Hide all tabs
+            document.getElementById('overviewTab').classList.add('hidden');
+            document.getElementById('suppliersTab').classList.add('hidden');
+            document.getElementById('kpisTab').classList.add('hidden');
+            document.getElementById('slasTab').classList.add('hidden');
+            
+            // Remove active state from all tab buttons
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('border-yellow-400', 'text-black', 'bg-gray-50');
+                btn.classList.add('text-gray-600');
+            });
+            
+            // Show selected tab and activate button
+            document.getElementById(tabName + 'Tab').classList.remove('hidden');
+            event.target.classList.add('border-yellow-400', 'text-black', 'bg-gray-50');
+            event.target.classList.remove('text-gray-600');
+            
+            // Load tab-specific content
+            if (tabName === 'suppliers' && currentCategory) {
+                loadSupplierCards();
+            } else if (tabName === 'kpis' && currentCategory) {
+                setTimeout(() => createKpiChart(), 100);
+            }
+        }
+
+        function loadSupplierCards() {
+            if (!currentCategory) return;
+            
+            const category = categoryData[currentCategory];
+            const container = document.getElementById('supplierCards');
+            
+            container.innerHTML = category.suppliers.map(supplier => {
+                const statusColor = getStatusColor(supplier.status);
+                const statusIcon = getStatusIcon(supplier.status);
+                
+                return `
+                    <div class="border-2 border-gray-200 rounded-lg p-4 hover:border-yellow-400 transition-colors">
+                        <div class="flex items-center justify-between mb-4">
+                            <h4 class="font-bold text-black tracking-wide">${supplier.name}</h4>
+                            ${statusIcon}
+                        </div>
+                        
+                        <div class="space-y-3">
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-700 font-medium">On-Time Delivery</span>
+                                <span class="text-sm font-bold text-black">${supplier.onTimeDelivery}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="h-3 rounded-full ${statusColor} progress-bar" style="width: ${supplier.onTimeDelivery}%"></div>
+                            </div>
+                            
+                            <div class="flex justify-between">
+                                <span class="text-sm text-gray-700 font-medium">Quality Score</span>
+                                <span class="text-sm font-bold text-black">${supplier.qualityScore}%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="h-3 rounded-full ${statusColor} progress-bar" style="width: ${supplier.qualityScore}%"></div>
+                            </div>
+                            
+                            <div class="flex justify-between pt-2 border-t-2 border-gray-200">
+                                <span class="text-sm text-gray-700 font-medium">Cost Savings</span>
+                                <span class="text-sm font-bold text-yellow-600">${supplier.costSavings}%</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function getStatusColor(status) {
+            switch (status) {
+                case 'excellent': return 'bg-yellow-500';
+                case 'good': return 'bg-gray-600';
+                case 'warning': return 'bg-yellow-600';
+                case 'critical': return 'bg-red-500';
+                default: return 'bg-gray-500';
+            }
+        }
+
+        function getStatusIcon(status) {
+            switch (status) {
+                case 'excellent': return '<svg class="w-5 h-5 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+                case 'good': return '<svg class="w-5 h-5 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>';
+                case 'warning': return '<svg class="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>';
+                case 'critical': return '<svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"></path></svg>';
+                default: return '';
+            }
+        }
+
+        function createPerformanceChart(category) {
+            const ctx = document.getElementById('performanceChart').getContext('2d');
+            
+            if (currentChart) {
+                currentChart.destroy();
+            }
+
+            // Sample trend data
+            const trendData = {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'On-Time Delivery %',
+                    data: [85, 87, 89, 88, 90, 92],
+                    borderColor: '#000000',
+                    backgroundColor: 'rgba(0, 0, 0, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4
+                }, {
+                    label: 'Quality Score %',
+                    data: [88, 89, 91, 90, 92, 94],
+                    borderColor: '#fbbf24',
+                    backgroundColor: 'rgba(251, 191, 36, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4
+                }, {
+                    label: 'SLA Compliance %',
+                    data: [89, 91, 88, 92, 94, 96],
+                    borderColor: '#6b7280',
+                    backgroundColor: 'rgba(107, 114, 128, 0.1)',
+                    borderWidth: 3,
+                    tension: 0.4
+                }]
+            };
+
+            currentChart = new Chart(ctx, {
+                type: 'line',
+                data: trendData,
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#000',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: false,
+                            min: 70,
+                            max: 100,
+                            ticks: {
+                                color: '#374151',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                color: '#e5e7eb'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#374151',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                color: '#e5e7eb'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function createKpiChart() {
+            if (!currentCategory) return;
+            
+            const ctx = document.getElementById('kpiChart').getContext('2d');
+            
+            if (kpiChart) {
+                kpiChart.destroy();
+            }
+
+            const category = categoryData[currentCategory];
+            const suppliers = category.suppliers;
+
+            kpiChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: suppliers.map(s => s.name),
+                    datasets: [{
+                        label: 'On-Time Delivery %',
+                        data: suppliers.map(s => s.onTimeDelivery),
+                        backgroundColor: '#000000',
+                        borderColor: '#000000',
+                        borderWidth: 2
+                    }, {
+                        label: 'Quality Score %',
+                        data: suppliers.map(s => s.qualityScore),
+                        backgroundColor: '#fbbf24',
+                        borderColor: '#fbbf24',
+                        borderWidth: 2
+                    }, {
+                        label: 'Cost Savings %',
+                        data: suppliers.map(s => s.costSavings),
+                        backgroundColor: '#6b7280',
+                        borderColor: '#6b7280',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: '#000',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                color: '#374151',
+                                font: {
+                                    weight: 'bold'
+                                }
+                            },
+                            grid: {
+                                color: '#e5e7eb'
+                            }
+                        },
+                        x: {
+                            ticks: {
+                                color: '#374151',
+                                font: {
+                                    weight: 'bold'
+                                },
+                                maxRotation: 45
+                            },
+                            grid: {
+                                color: '#e5e7eb'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function refreshData() {
+            const refreshBtn = document.getElementById('refreshBtn');
+            const refreshIcon = document.getElementById('refreshIcon');
+            
+            refreshBtn.disabled = true;
+            refreshIcon.classList.add('animate-spin');
+            
+            // Simulate data refresh
+            setTimeout(() => {
+                refreshBtn.disabled = false;
+                refreshIcon.classList.remove('animate-spin');
+                updateTime();
+                
+                // Refresh charts if they exist
+                if (currentChart && currentCategory) {
+                    createPerformanceChart(categoryData[currentCategory]);
+                }
+                if (kpiChart && currentCategory) {
+                    createKpiChart();
+                }
+            }, 2000);
+        }
+    </script>
+</body>
+</html>
